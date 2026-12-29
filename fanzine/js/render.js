@@ -129,6 +129,11 @@ function entra(el, t) {
   if (el.cols > 1) return i.scrollWidth <= i.clientWidth + 1;
   return i.offsetHeight <= n.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 2;
 }
+/* Como entra(), pero además sin partir palabras: para títulos */
+function cabeEntero(el) {
+  const n = nodoTexto(el); n.style.width = el.w + 'mm'; n.style.height = el.h + 'mm'; n.firstChild.style.overflowWrap = 'normal';
+  _med().replaceChildren(n); return n.firstChild.scrollWidth <= n.firstChild.clientWidth + 1 && entra(el, el.t);
+}
 const desborda = el => el.type === 'text' && !!el.t && !entra(el, el.t);
 
 function nodoForma(el, plate) {
@@ -182,6 +187,8 @@ function nodoPagina(p, o = {}) {
   const b = o.bleed || 0, W = doc.W, H = doc.H;
   const n = h('div.page', { style: { width: W + 2 * b + 'mm', height: H + 2 * b + 'mm', background: p && p.bg ? colorTinta(p.bg, o.plate) : o.plate ? '#fff' : colorTinta('papel') } });
   const dentro = h('div.dentro', { style: { left: b + 'mm', top: b + 'mm', width: W + 'mm', height: H + 'mm' } });
+  const f = p && p.fondo && recurso(p.fondo.asset) && nodoElemento(p.fondo, o);
+  if (f) { f.classList.add('fondo'); delete f.dataset.el; dentro.append(f); }
   if (p) dentro.append(...p.els.map(e => nodoElemento(e, o)).filter(Boolean));
   n.append(dentro); return n;
 }

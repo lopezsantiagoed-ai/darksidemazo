@@ -8,12 +8,15 @@ Un taller para escribir, armar e imprimir fanzines entre dos o más personas. Fu
 
 1. **Guion.** Capítulos y piezas en el orden de la historia, con responsable y estado. El texto se escribe acá.
 2. **Consignas.** Un mazo que cruza dimensión, forma y gesto. Se edita entero y lo que sale se guarda en el guion.
-3. **Mesa.** "Armar páginas" lleva una pieza a la mesa y suma páginas hasta que entre el texto. Fotos, dibujos y recortes se arrastran, se pegan o se eligen. La tijera corta a mano alzada; el tratamiento "Serigrafía" pasa cualquier imagen a trama en una tinta.
-4. **Imprenta.** Cuadernillo abrochado, mini de una hoja o páginas sueltas con marcas de corte. También separa las tintas para serigrafía o riso.
+3. **Mesa.** Cinco herramientas: Texto, Imagen, Tijera, Forma y Página. La tijera corta a mano alzada y cada recorte queda en la caja de recortes para reusarlo. Sin nada seleccionado, el panel ajusta la página: imagen o color de fondo, paleta (también sacada de una foto) y estilo.
+   - **Tapa y contratapa:** una imagen para cada una, o una sola que las une y se descubre al desplegar.
+4. **Imprenta.** Cuadernillo abrochado, mini de una hoja, tapa desplegada en una pieza o páginas sueltas con marcas de corte. También separa las tintas para serigrafía o riso.
 
 ## Trabajar de a dos
 
 Cada quien tiene su copia, guardada en su navegador. **Bajar archivo** genera un `.fanzine` con todo adentro, y **Traer archivo** muestra qué páginas y textos cambiaron para elegir cuáles sumar. No es edición simultánea: si los dos tocan la misma página, queda la versión que elijas. Bajá el archivo seguido, también como respaldo.
+
+El taller abre en modo oscuro; el claro está en el menú de arriba a la izquierda.
 
 ## Atajos
 

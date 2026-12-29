@@ -14,7 +14,7 @@ function db(st, fn, modo = 'readonly') {
   if (!_db) { const m = _mem[st]; return Promise.resolve(fn({ get: k => m.get(k), getAll: () => [...m.values()], put: v => { m.set(v.id, v); }, delete: k => { m.delete(k); } })); }
   return new Promise((ok, mal) => { const t = _db.transaction(st, modo), r = fn(t.objectStore(st)); t.oncomplete = () => ok(r && r.result); t.onerror = t.onabort = () => mal(t.error); });
 }
-const idsRecursos = d => new Set(d.pages.flatMap(p => p.els).map(e => e.asset).filter(a => a && !a.startsWith('dib:')));
+const idsRecursos = d => new Set(d.pages.flatMap(p => [...p.els, p.fondo]).map(e => e && e.asset).filter(a => a && !a.startsWith('dib:')));
 async function guardarDoc() {
   const d = copia(doc), ids = [...idsRecursos(d)];
   for (const id of ids) if (recursos[id] && !guardadosR.has(id)) { await db('recursos', s => s.put(recursos[id]), 'readwrite'); guardadosR.add(id); }
@@ -24,7 +24,7 @@ async function guardarDoc() {
 async function leerDoc(id) {
   const r = await db('docs', s => s.get(id)); if (!r) return null;
   const rec = {}; for (const a of idsRecursos(r.doc)) { const x = await db('recursos', s => s.get(a)); if (x) { rec[a] = x; guardadosR.add(a); } }
-  return { doc: r.doc, recursos: rec };
+  return sanear({ formato: 'taller-fanzine', doc: r.doc, recursos: rec });   // de paso completa lo que falte en fanzines viejos
 }
 async function borrarDoc(id) {
   await db('docs', s => s.delete(id), 'readwrite');
@@ -48,7 +48,7 @@ function sanear(j) {
   const ID = v => typeof v === 'string' && /^[\w:-]{1,40}$/.test(v) ? v : null, de = (v, l, def) => l.includes(v) ? v : def;
   const base = docNuevo(X(d.name, 'Sin título').slice(0, 120), de(d.size, Object.keys(FORMATOS), 'a5'));
   const mold = { text: texto('', 0, 0, 1, 1), image: imagen(null, 0, 0, 1, 1), shape: forma('rect', 0, 0, 1, 1) };
-  const rangos = { op: [0, 1], size: [1, 400], cols: [1, 4], cell: [.3, 30], zoom: [1, 12], fx: [0, 1], fy: [0, 1], bri: [-100, 100], con: [-100, 100], w: [.2, 3000], h: [.2, 3000] };
+  const rangos = { op: [0, 1], size: [1, 400], tam: [0, 400], cols: [1, 4], cell: [.3, 30], zoom: [1, 12], fx: [0, 1], fy: [0, 1], bri: [-100, 100], con: [-100, 100], w: [.2, 3000], h: [.2, 3000] };
   const elem = e => {
     if (!e || !mold[e.type]) return null;
     const m = copia(mold[e.type]), o = {};
@@ -59,11 +59,12 @@ function sanear(j) {
     return o;
   };
   const f = FORMATOS[base.size];
+  const fondo = q => { const e = q && elem({ ...q, type: 'image' }); return e && e.asset ? { ...e, cut: null, lado: de(q.lado, ['izq', 'der'], null), par: ID(q.par) } : null; };
   const out = {
-    ...base, id: ID(d.id) || base.id, W: f.W, H: f.H, paper: HEX.test(d.paper) ? d.paper : '#ffffff', misreg: N(d.misreg, 0, 0, 3),
+    ...base, id: ID(d.id) || base.id, W: f.W, H: f.H, paper: HEX.test(d.paper) ? d.paper : '#ffffff', misreg: N(d.misreg, 0, 0, 3), estilo: ESTILOS[d.estilo] ? d.estilo : null,
     inks: (Array.isArray(d.inks) ? d.inks : []).filter(i => i && HEX.test(i.hex) && ID(i.id)).slice(0, 8).map(i => ({ id: i.id, name: X(i.name, 'Tinta'), hex: i.hex })),
     chapters: (Array.isArray(d.chapters) ? d.chapters : []).filter(Boolean).map(c => ({ id: ID(c.id) || uid(), name: X(c.name, 'Capítulo'), ink: ID(c.ink) || 't1', pieces: (Array.isArray(c.pieces) ? c.pieces : []).filter(Boolean).map(p => ({ id: ID(p.id) || uid(), type: de(p.type, Object.keys(TIPOS), 'ensayo'), title: X(p.title), status: de(p.status, Object.keys(ESTADOS), 'idea'), who: X(p.who), notes: X(p.notes), body: X(p.body) })) })),
-    pages: d.pages.filter(Boolean).map(p => ({ id: ID(p.id) || uid(), bg: ID(p.bg), piece: ID(p.piece), ch: ID(p.ch), els: (Array.isArray(p.els) ? p.els : []).map(elem).filter(Boolean) })),
+    pages: d.pages.filter(Boolean).map(p => ({ id: ID(p.id) || uid(), bg: ID(p.bg), fondo: fondo(p.fondo), piece: ID(p.piece), ch: ID(p.ch), els: (Array.isArray(p.els) ? p.els : []).map(elem).filter(Boolean) })),
   };
   if (!out.inks.length) out.inks = base.inks;
   if (!out.pages.length) out.pages = [pagina()];
@@ -102,6 +103,7 @@ function sumarDe(otro, pages, pieces) {
   }
   const sx = doc.W / otro.doc.W, sy = doc.H / otro.doc.H;
   for (const { p, n } of pages) {
+    ajustarFondo(p);
     if (sx !== 1 || sy !== 1) escalarPagina(p, sx, sy);
     const i = doc.pages.findIndex(x => x.id === p.id);
     if (i >= 0) { doc.pages[i] = p; continue; }

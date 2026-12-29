@@ -6,30 +6,33 @@
 <title>Taller de fanzines</title>
 <link rel="stylesheet" href="css/tipografias.css">
 <link rel="stylesheet" href="css/taller.css">
+<script>document.documentElement.dataset.tema=(()=>{try{return localStorage.getItem('tema')}catch{}})()==='claro'?'claro':'oscuro'</script>
 <style id="regla-pagina"></style>
 </head>
 <body data-vista="mesa">
 <header id="barra">
-  <button id="estante">Estantería</button>
+  <details class="menu"><summary aria-label="Archivo y opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><div id="m-archivo">
+    <button id="nuevo">Nuevo fanzine</button><button id="estante">Estantería</button><hr>
+    <button id="bajar">Bajar archivo</button><button id="traer">Traer archivo</button><hr><button id="tema"></button></div></details>
   <input id="nombre" aria-label="Nombre del fanzine">
   <nav id="vistas" aria-label="Secciones">
     <button data-v="guion">Guion</button><button data-v="mesa">Mesa</button><button data-v="consignas">Consignas</button><button data-v="imprenta">Imprenta</button>
   </nav>
   <span id="estado" role="status"></span>
-  <button id="deshacer" title="Deshacer (Ctrl+Z)">Deshacer</button><button id="rehacer" title="Rehacer (Ctrl+Y)">Rehacer</button>
-  <button id="traer">Traer archivo</button><button id="bajar" class="fuerte">Bajar archivo</button>
+  <button id="deshacer" class="ico" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg></button><button id="rehacer" class="ico" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a6 6 0 0 0-6 6"/></svg></button>
 </header>
 <main>
   <section id="v-guion" hidden></section>
   <section id="v-mesa">
     <div id="tira" aria-label="Páginas"></div>
     <div id="centro">
-      <div id="agregar">
-        <button id="a-texto">Texto</button><button id="a-imagen">Foto o recorte</button>
-        <details class="menu"><summary>Dibujo</summary><div id="m-dibujo"></div></details>
-        <details class="menu"><summary>Forma</summary><div id="m-forma"></div></details>
-        <details class="menu"><summary>Página nueva</summary><div id="m-pagina"></div></details>
-        <button id="a-ins">Ajustes</button>
+      <div id="agregar" role="toolbar" aria-label="Herramientas">
+        <button id="a-texto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Texto</button>
+        <button id="a-imagen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9.5h.01"/></svg>Imagen</button>
+        <button id="a-tijera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5L20 19M8.5 15.5L20 5M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>Tijera</button>
+        <details class="menu"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h9v9H4zM15 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg>Forma</summary><div id="m-forma"></div></details>
+        <details class="menu" id="t-pagina"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM12.5 10v7M9 13.5h7"/></svg>Página</summary><div id="m-pagina"></div></details>
+        <button id="a-ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM9 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>Ajustes</button>
       </div>
       <div id="mesa"><div id="lienzo"></div></div>
       <div id="pie"><button id="ant" aria-label="Pliego anterior">←</button><button id="sig" aria-label="Pliego siguiente">→</button><span></span><button id="zmenos" aria-label="Alejar">−</button><button id="zoomv" title="Ajustar a la pantalla">100%</button><button id="zmas" aria-label="Acercar">+</button></div>
@@ -39,7 +42,7 @@
   <section id="v-consignas" hidden></section>
   <section id="v-imprenta" hidden></section>
 </main>
-<dialog id="dpieza"></dialog><dialog id="dtraer"></dialog><dialog id="destante"></dialog>
+<dialog id="dpieza"></dialog><dialog id="dtraer"></dialog><dialog id="destante"></dialog><dialog id="dnuevo"></dialog><dialog id="dimagen"></dialog>
 <dialog id="dtijera"><h2>Tijera</h2><p class="ayuda">Dibujá el contorno con el mouse o el dedo, como si cortaras una revista.</p>
   <canvas id="ctijera"></canvas>
   <div class="botones"><button id="tj-rect">Rectángulo</button><button id="tj-oval">Óvalo</button><button id="tj-tira">Tira</button>

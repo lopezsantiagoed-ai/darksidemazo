@@ -66,7 +66,7 @@ const PLANTILLAS = {
     texto('Capítulo', 12 * k, H - 66 * k, W - 24 * k, 54 * k, { font: 'Anton', size: 64 * k, lead: 1, va: 'bottom', ph: 'Capítulo' })]],
 };
 const PLANTILLA_DE = { ensayo: 'ensayo', cuento: 'ensayo', poema: 'poema', receta: 'receta', manual: 'manual', foto: 'foto', ilustracion: 'foto', serigrafia: 'foto', recorte: 'collage', consigna: 'consigna' };
-const desdePlantilla = (n, pz, ch) => pagina(PLANTILLAS[n][1](doc.W, doc.H, kf(), pz), { piece: pz ? pz.id : null, ch: ch || null });
+const desdePlantilla = (n, pz, ch) => vestir(pagina(PLANTILLAS[n][1](doc.W, doc.H, kf(), pz), { piece: pz ? pz.id : null, ch: ch || null }));
 
 const URGENTE = `En respuesta a las incertidumbres, a la falta de esperanza por el futuro.
 
@@ -104,15 +104,13 @@ Cuándo: las últimas dos semanas de septiembre, cuando florecen los jazmines ch
 
   // 1 tapa
   add([
-    S('circ', 26, 50, 142, 142, { ink: 't3' }),
-    I('dib:jazmin', -36, 44, 147, 172, { ink: 't1', cell: 1.5, ang: 15 }),
-    I('dib:encuentro', -3, 108, 154, 112.4, { ink: 't2', cell: 1.2, ang: 75 }),
+    S('circ', -62, 70, 124, 124, { ink: 't3' }),
     T('Futuros\nposibles', 8, 5, 134, 90, { font: 'Anton', size: 108, lead: 1.13, track: -.01 }),
   ]);
   // 2 retiro de tapa
   add([
     T('Tres tintas para tres tiempos.', 14, 26, 112, 34, { font: 'Abril Fatface', size: 25, lead: 1.1, ink: 'papel', blend: 'normal' }),
-    T('El rosa es lo que pasó.\nEl azul es lo que pasa.\nEl amarillo es lo que puede pasar.\n\nDonde se pisan, aparece un color nuevo.', 14, 66, 100, 44, { size: 13, lead: 1.4, ink: 'papel', blend: 'normal' }),
+    T('Una para lo que pasó.\nUna para lo que pasa.\nUna para lo que puede pasar.\n\nDonde se pisan, aparece un color nuevo.', 14, 66, 100, 44, { size: 13, lead: 1.4, ink: 'papel', blend: 'normal' }),
     S('circ', 14, 124, 44, 44, { ink: 't1', blend: 'normal' }), S('circ', 84, 124, 44, 44, { ink: 't3', blend: 'normal' }), S('circ', 49, 124, 44, 44, { ink: 'papel', blend: 'normal', fill: 'contorno' }),
     T('', 14, 180, 118, 18, { font: 'Courier Prime', size: 8.5, ink: 'papel', blend: 'normal', va: 'bottom', ph: 'Créditos: nombres, lugar, fecha, tirada' }),
   ], { bg: 't2' });
@@ -253,8 +251,10 @@ Cuándo: las últimas dos semanas de septiembre, cuando florecen los jazmines ch
   ], { ch: c3.id });
   // 28 contratapa
   add([
-    S('circ', -30, 60, 118, 118, { ink: 't1' }), S('circ', 60, 60, 118, 118, { ink: 't3' }), S('circ', 15, 128, 118, 118, { ink: 't2' }),
+    S('circ', W - 62, 70, 124, 124, { ink: 't3' }),
     T('Por eso nos juntamos a soñar, futuros posibles.', 14, 16, 120, 42, { font: 'Abril Fatface', size: 25, lead: 1.15 }),
   ]);
+  // una sola imagen para tapa y contratapa: cerrado se ve un perfil; abierto, los dos se encuentran
+  unirTapa('dib:encuentro', { ink: 't1', cell: 1.6, ang: 15 });
   return doc;
 }
