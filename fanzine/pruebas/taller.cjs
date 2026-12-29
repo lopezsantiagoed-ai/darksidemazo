@@ -51,7 +51,7 @@ const PRUEBAS = {
     // la otra persona cambia una pieza y suma una página
     const j = JSON.parse(fs.readFileSync(arch, 'utf8')); j.doc.chapters[0].pieces[0].body = 'Texto de mi amigo'; j.doc.pages.splice(3, 0, { id: 'nueva1', els: [] }); j.doc.pages[5].els[0].font = "x'};</style>"; fs.writeFileSync(arch, JSON.stringify(j));
     const [f2] = await Promise.all([p.waitForEvent('filechooser'), p.click('#traer')]); await f2.setFiles(arch); await p.click('text=Sumar lo marcado');
-    const r = await p.evaluate(() => [piezas()[0].body, doc.pages[3].id, doc.pages.length, cajasDe(piezas()[0].id)[0].e.t]); assert.deepEqual(r, ['Texto de mi amigo', 'nueva1', 25, 'Texto de mi amigo']);
+    const r = await p.evaluate(() => [piezas()[0].body, doc.pages[3].id, doc.pages.length, cajasDe(piezas()[0].id)[0].e.t]); assert.deepEqual(r, ['Texto de mi amigo', 'nueva1', 29, 'Texto de mi amigo']);
   },
   async imprenta(p) {
     const salida = process.env.SALIDA || os.tmpdir(); await p.evaluate(() => { window.print = () => { window.listoPDF = true; }; });
@@ -59,20 +59,20 @@ const PRUEBAS = {
       await p.evaluate(async o => { window.listoPDF = false; ver('imprenta'); Object.assign(imp, o); await imprimir(); }, o); await p.waitForFunction(() => window.listoPDF, null, { timeout: 120000 });
       await p.pdf({ path: path.join(salida, n + '.pdf'), preferCSSPageSize: true, printBackground: true });
       const q = fs.readFileSync(path.join(salida, n + '.pdf'), 'latin1'), hojas = (q.match(/\/Type\s*\/Page\b/g) || []).length, box = q.match(/\/MediaBox\s*\[([^\]]+)\]/)[1].trim().split(/\s+/).map(Number);
-      const esp = n === 'cuadernillo' ? [12, 297, 210] : [72, 168, 230]; assert.equal(hojas, esp[0], n + ' hojas'); assert(Math.abs(box[2] - esp[1] * 72 / 25.4) < 1.5 && Math.abs(box[3] - esp[2] * 72 / 25.4) < 1.5, 'tamaño ' + box);
+      const esp = n === 'cuadernillo' ? [14, 297, 210] : [84, 168, 230]; assert.equal(hojas, esp[0], n + ' hojas'); assert(Math.abs(box[2] - esp[1] * 72 / 25.4) < 1.5 && Math.abs(box[3] - esp[2] * 72 / 25.4) < 1.5, 'tamaño ' + box);
     }
   },
   async formatos(p) {
     assert.deepEqual(await p.evaluate(() => revisar().filter(r => r.grave)), [], 'el piloto arranca sin errores graves');
     for (const f of ['mini', 'a6', 'media', 'cuadrado']) {
       await p.click('#estante'); await p.selectOption('#nfmt', f); await p.click('text=Copiar el abierto'); await p.waitForFunction(f => doc.size === f, f);
-      const r = await p.evaluate(() => { ver('imprenta'); const h = armarHojas(); return h.every(x => x.items.every(i => i.x >= 0 && i.y >= 0 && i.x + doc.W <= x.w + .01 && i.y + doc.H <= x.h + .01)) && h.length; }); assert.equal(r, f === 'mini' ? 3 : 12, f);
+      const r = await p.evaluate(() => { ver('imprenta'); const h = armarHojas(); return h.every(x => x.items.every(i => i.x >= 0 && i.y >= 0 && i.x + doc.W <= x.w + .01 && i.y + doc.H <= x.h + .01)) && h.length; }); assert.equal(r, f === 'mini' ? 4 : 14, f);
     }
     await p.click('#estante'); await p.fill('#nnom', 'Otro zine'); await p.click('text=Crear vacío'); await p.waitForFunction(() => doc.name === 'Otro zine' && doc.pages.length === 8);
     // cada tipo de pieza arma su página sin perder texto
     const r = await p.evaluate(() => { const t = 'hola mundo '.repeat(500).trim(); return Object.keys(TIPOS).map(k => { const z = pieza(k, k, { body: t }); doc.chapters[0].pieces.push(z); aLaMesa(z); const c = cajasDe(z.id); return [k, !c.length || c.map(x => x.e.t).join(' ') === t, doc.pages.some(q => q.piece === z.id)]; }); });
     assert(r.every(x => x[1] && x[2]), JSON.stringify(r));
-    await p.click('#estante'); await p.click('.lomo-zine:has-text("Futuros posibles") >> nth=0'); await p.waitForFunction(() => doc.pages.length === 24);
+    await p.click('#estante'); await p.click('.lomo-zine:has-text("Futuros posibles") >> nth=0'); await p.waitForFunction(() => doc.pages.length === 28);
   },
   async celular(p) {
     await p.setViewportSize({ width: 390, height: 800 });
