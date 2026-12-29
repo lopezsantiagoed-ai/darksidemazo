@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller de fanzines</title>
+<link rel="stylesheet" href="css/tipografias.css">
+<link rel="stylesheet" href="css/taller.css">
+<style id="regla-pagina"></style>
+</head>
+<body data-vista="mesa">
+<header id="barra">
+  <button id="estante">Estantería</button>
+  <input id="nombre" aria-label="Nombre del fanzine">
+  <nav id="vistas" aria-label="Secciones">
+    <button data-v="guion">Guion</button><button data-v="mesa">Mesa</button><button data-v="consignas">Consignas</button><button data-v="imprenta">Imprenta</button>
+  </nav>
+  <span id="estado" role="status"></span>
+  <button id="deshacer" title="Deshacer (Ctrl+Z)">Deshacer</button><button id="rehacer" title="Rehacer (Ctrl+Y)">Rehacer</button>
+  <button id="traer">Traer archivo</button><button id="bajar" class="fuerte">Bajar archivo</button>
+</header>
+<main>
+  <section id="v-guion" hidden></section>
+  <section id="v-mesa">
+    <div id="tira" aria-label="Páginas"></div>
+    <div id="centro">
+      <div id="agregar">
+        <button id="a-texto">Texto</button><button id="a-imagen">Foto o recorte</button>
+        <details class="menu"><summary>Dibujo</summary><div id="m-dibujo"></div></details>
+        <details class="menu"><summary>Forma</summary><div id="m-forma"></div></details>
+        <details class="menu"><summary>Página nueva</summary><div id="m-pagina"></div></details>
+        <button id="a-ins">Ajustes</button>
+      </div>
+      <div id="mesa"><div id="lienzo"></div></div>
+      <div id="pie"><button id="ant" aria-label="Pliego anterior">←</button><button id="sig" aria-label="Pliego siguiente">→</button><span></span><button id="zmenos" aria-label="Alejar">−</button><button id="zoomv" title="Ajustar a la pantalla">100%</button><button id="zmas" aria-label="Acercar">+</button></div>
+    </div>
+    <aside id="inspector" aria-label="Ajustes"></aside>
+  </section>
+  <section id="v-consignas" hidden></section>
+  <section id="v-imprenta" hidden></section>
+</main>
+<dialog id="dpieza"></dialog><dialog id="dtraer"></dialog><dialog id="destante"></dialog>
+<dialog id="dtijera"><h2>Tijera</h2><p class="ayuda">Dibujá el contorno con el mouse o el dedo, como si cortaras una revista.</p>
+  <canvas id="ctijera"></canvas>
+  <div class="botones"><button id="tj-rect">Rectángulo</button><button id="tj-oval">Óvalo</button><button id="tj-tira">Tira</button>
+    <select id="tj-borde" aria-label="Borde"><option value="rasgado">Borde rasgado a mano</option><option value="tijera">Borde de tijera, con papel</option><option value="limpio">Sin borde</option></select>
+    <button id="tj-quitar">Imagen entera</button><button onclick="this.closest('dialog').close()">Cancelar</button><button id="recortar" class="fuerte">Recortar</button></div>
+</dialog>
+<div id="aviso" role="status" hidden></div>
+<div id="medidor" aria-hidden="true"></div>
+<div id="impresion"></div>
+<script src="js/base.js"></script><script src="js/dibujos.js"></script><script src="js/plantillas.js"></script><script src="js/render.js"></script><script src="js/guardar.js"></script><script src="js/imprenta.js"></script><script src="js/mesa.js"></script><script src="js/guion.js"></script><script src="js/app.js"></script>
+</body>
+</html>
