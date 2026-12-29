@@ -63,6 +63,7 @@ const PRUEBAS = {
     }
   },
   async formatos(p) {
+    assert.deepEqual(await p.evaluate(() => revisar().filter(r => r.grave)), [], 'el piloto arranca sin errores graves');
     for (const f of ['mini', 'a6', 'media', 'cuadrado']) {
       await p.click('#estante'); await p.selectOption('#nfmt', f); await p.click('text=Copiar el abierto'); await p.waitForFunction(f => doc.size === f, f);
       const r = await p.evaluate(() => { ver('imprenta'); const h = armarHojas(); return h.every(x => x.items.every(i => i.x >= 0 && i.y >= 0 && i.x + doc.W <= x.w + .01 && i.y + doc.H <= x.h + .01)) && h.length; }); assert.equal(r, f === 'mini' ? 3 : 12, f);

@@ -222,7 +222,7 @@ Cuándo: las últimas dos semanas de septiembre, cuando florecen los jazmines ch
     T(ej[i].n, x + 5, y + 5, 50, 11, { font: 'Abril Fatface', size: 16, lead: 1, rot, ink: t === 't2' ? 'papel' : 't2', blend: t === 't2' ? 'normal' : 'multiply' }),
     T('', x + 5, y + 17, 50, 34, { font: 'Courier Prime', size: 10.5, lead: 1.3, rot, flow: consignas[i].id, ink: t === 't2' ? 'papel' : 't2', blend: t === 't2' ? 'normal' : 'multiply', ph: 'Consigna' })];
   add([
-    T('Consignas para futuros posibles', 12, 12, 126, 44, { font: 'Abril Fatface', size: 30, lead: 1.05, ransom: true }),
+    T('Consignas para futuros posibles', 12, 12, 126, 44, { id: 'recorte-consignas', font: 'Abril Fatface', size: 27, lead: 1.05, ransom: true }),
     ...carta(0, 10, 66, -2, 't1'), ...carta(1, 77, 72, 2, 't3'), ...carta(2, 14, 134, 1.5, 't2'), I('dib:ojo', 80, 142, 58, 37, { ink: 't1', cell: 1, rot: -6 }),
   ], { ch: c3.id });
   add([
